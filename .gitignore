@@ -1,0 +1,9 @@
+# Executables produced by build.sh / build.bat / go build
+Language-Localizer
+Language-Localizer.exe
+
+# Build/packaging output
+dist/
+
+# Data files, if they ever land here rather than in $HOME/goxpy_data
+goxpy_data/

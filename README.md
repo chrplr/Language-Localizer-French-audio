@@ -3,11 +3,34 @@ Audio language localizer
 
 Spoken sentences in French, and their temporally reversed versions, are played on a fixed onset schedule started by the scanner trigger, while the participant fixates and listens.
 
-Executables are available for several plateforms in Releases.
+Executables are available for several platforms in Releases.
 
-To copile and run the program from the source code, you first need to install the [Go programming language](http://go.dev) (check out the instructions at <https://chrplr.github.io/goxpyriment/Installation/>)
+These executables are not code-signed, so both macOS and Windows will get in the way on the first run. This does not mean anything is wrong with the program: an unsigned, newly published executable is simply something neither system has seen before.
 
-To launch the program:
+**macOS.** Gatekeeper will refuse to launch the program. See [this note about unsigned macOS apps](https://chrplr.github.io/note-about-macos-unsigned-apps/) for how to get around it.
+
+**Windows.** Two different mechanisms may complain:
+
+- *Microsoft Defender SmartScreen* shows a blue "Windows protected your PC" box saying the app is unrecognized. Click **More info**, then **Run anyway**. This appears because the file was downloaded from the internet (Windows tags it with the "Mark of the Web") and is not signed by a known publisher. You can avoid it altogether by right-clicking the downloaded `.zip`, choosing **Properties**, ticking **Unblock**, and only *then* extracting it — the tag propagates to the extracted files, so unblocking the archive first is cleaner than unblocking the `.exe` afterwards.
+
+- *Microsoft Defender Antivirus* itself may, more rarely, quarantine the file as a trojan. This is a well-documented false positive affecting Go-compiled binaries in general (the detection is a heuristic that keys on characteristics of the Go runtime, not on anything in this program). If it happens, you can restore the file from Defender's Protection history.
+
+If you would rather not click through these dialogs at all, build the program yourself with the instructions below: a locally compiled executable carries no Mark of the Web and does not trigger SmartScreen.
+
+To compile and run the program from the source code, you first need to install the [Go programming language](http://go.dev) (check out the instructions at <https://chrplr.github.io/goxpyriment/Installation/>). That is the only prerequisite: Go downloads everything else, and SDL3 is embedded in the binary, so there is nothing else to install.
+
+Then build a local executable with the provided script:
+
+    bash build.sh        # Linux, macOS, or Git Bash on Windows
+
+or, on Windows, simply double-click `build.bat`.
+
+Both scripts just run `go build .` with a few convenience options, and produce a `Language-Localizer` executable (`Language-Localizer.exe` on Windows) in the current folder. Launch it with:
+
+    ./Language-Localizer -s 1 list.csv        # subject 1
+    ./Language-Localizer -w -s 1 list.csv     # windowed mode, for testing
+
+Alternatively, you can compile and run in a single step, without producing an executable:
 
     go run .  -s 1 list.csv
 
@@ -27,7 +50,7 @@ subj,ntrial,nbloc,langue,sent_dur,fname,sent_onset
 ...
 ```
 
-If you want to use different stimuli, you just need to replace the wav files by yours in the `sound_file` folder, edit the `list.csv` file, and rebuild the program with `go build .`
+If you want to use different stimuli, you just need to replace the wav files by yours in the `sound_files` folder, edit the `list.csv` file, and rebuild the program with `go build .`
 
 
 (c) Christophe Pallier, 2026

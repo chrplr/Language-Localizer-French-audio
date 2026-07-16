@@ -7,9 +7,21 @@ Executables are available for several platforms in [Releases](https://github.com
 
 These executables are not code-signed, so both macOS and Windows will probably get in the way on the first run. This does not mean anything is wrong with the program: an unsigned, newly published executable is simply something neither system has seen before. Check the section at the end of this page to authorize the program. 
 
-If you would rather not by annoyed bu this, you can instead build the program yourself with the instructions below: a locally compiled executable does not trigger gatekeepers.
+If you would rather not be annoyed by this, you can instead build the program yourself with the instructions below: a locally compiled executable does not trigger gatekeepers.
 
-To compile and run the program from the source code, you first need to install the [Go programming language](http://go.dev) (check out the instructions at <https://chrplr.github.io/goxpyriment/Installation/>). That is the only prerequisite: Go downloads everything else, and SDL3 is embedded in the binary, so there is nothing else to install.
+To compile and run the program from the source code, you need two things installed:
+
+- the [Go programming language](http://go.dev) (check out the instructions at <https://chrplr.github.io/goxpyriment/Installation/>);
+- [git](https://git-scm.com/downloads), to download the source code.
+
+Those are the only prerequisites: Go fetches all the libraries it needs on its own, and SDL3 is embedded in the binary, so there is nothing else to install.
+
+First, get the source code and enter the folder it creates:
+
+    git clone https://github.com/chrplr/Language-Localizer-French-audio.git
+    cd Language-Localizer-French-audio
+
+(If you would rather not install git, you can instead download the source from the [project page](https://github.com/chrplr/Language-Localizer-French-audio) with the green **Code** button → **Download ZIP**, and unzip it. Using git is preferable, as it lets you get later updates with a simple `git pull`.)
 
 Then build a local executable with the provided script:
 

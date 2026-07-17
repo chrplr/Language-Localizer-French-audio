@@ -1,13 +1,21 @@
 Audio language localizer
 ========================
 
-Spoken sentences in French, and their temporally reversed versions, are played on a fixed onset schedule started by the scanner trigger, while the participant fixates and listens.
+This repository feature a progrma that plays spoken sentences, and their temporally reversed versions, on a fixed onset schedule started by the scanner trigger, while the participant fixates and listens.
+(This is a so-called ""language localizer". The provided stimuli are in French, but the wav files, and the timing schedule, can be changed).
+
+## Binaries
 
 Executables are available for several platforms in [Releases](https://github.com/chrplr/Language-Localizer-French-audio/releases).
 
-These executables are not code-signed, so both macOS and Windows will probably get in the way on the first run. This does not mean anything is wrong with the program: an unsigned, newly published executable is simply something neither system has seen before. Check the section at the end of this page to authorize the program. 
+These executables are not code-signed, so both macOS and Windows will probably get in the way on the first run. This does not mean anything is wrong with the program: an unsigned, newly published executable is simply something neither system has seen before. You must authorize the program.
 
-If you would rather not be annoyed by this, you can instead build the program yourself with the instructions below: a locally compiled executable does not trigger gatekeepers.
+- **macOS.** To fix Gatekeeper refusing to launch the program, see [this note about unsigned macOS apps](https://chrplr.github.io/note-about-macos-unsigned-apps/).
+- **Windows.** Defender SmartScreen shows a blue "Windows protected your PC" box, and Defender Antivirus may, more rarely, quarantine the file as a trojan — a well-documented false positive on Go-compiled binaries. See [this note about unsigned Windows apps](https://chrplr.github.io/note-about-windows-unsigned-apps/).
+
+If you would rather not be annoyed by all this, you can instead build the program yourself with the instructions below: a locally compiled executable does not trigger gatekeepers.
+
+## Running from source
 
 To compile and run the program from the source code, you need two things installed:
 
@@ -38,7 +46,10 @@ Alternatively, you can compile and run in a single step, without producing an ex
 
     go run .  -s 1 list.csv
 
-The timing of presentation of the stimuli is controlled by the csv file passed on the command line
+
+## schedule and stimuli
+
+The presentation of the stimuli is controlled by the `.csv` file passed as argument on the command line
 
 ```
 $ head list.csv
@@ -54,19 +65,11 @@ subj,ntrial,nbloc,langue,sent_dur,fname,sent_onset
 ...
 ```
 
+The schedule or presentation is driven by the `sent_onset` column (in ms).
+
 If you want to use different stimuli, you just need to replace the wav files by yours in the `sound_files` folder, edit the `list.csv` file, and rebuild the program with `go build .`
 
 
-(c) Christophe Pallier, 2026
+(c) Christophe Pallier 2026
 
-
-Note: authorizing the released binaries to run on your machine
-==============================================================
-
-**macOS.** Gatekeeper will refuse to launch the program. See [this note about unsigned macOS apps](https://chrplr.github.io/note-about-macos-unsigned-apps/) for how to get around it.
-
-**Windows.** Two different mechanisms may complain:
-
-- *Microsoft Defender SmartScreen* shows a blue "Windows protected your PC" box saying the app is unrecognized. Click **More info**, then **Run anyway**. This appears because the file was downloaded from the internet (Windows tags it with the "Mark of the Web") and is not signed by a known publisher. You can avoid it altogether by right-clicking the downloaded `.zip`, choosing **Properties**, ticking **Unblock**, and only *then* extracting it — the tag propagates to the extracted files, so unblocking the archive first is cleaner than unblocking the `.exe` afterwards.
-
-- *Microsoft Defender Antivirus* itself may, more rarely, quarantine the file as a trojan. This is a well-documented false positive affecting Go-compiled binaries in general (the detection is a heuristic that keys on characteristics of the Go runtime, not on anything in this program). If it happens, you can restore the file from Defender's Protection history.
+Licence: CC-BY-SA

@@ -1,8 +1,7 @@
 Audio language localizer
 ========================
 
-This repository feature a progrma that plays spoken sentences, and their temporally reversed versions, on a fixed onset schedule started by the scanner trigger, while the participant fixates and listens.
-(This is a so-called ""language localizer". The provided stimuli are in French, but the wav files, and the timing schedule, can be changed).
+This repository contains a program that plays spoken sentences, and their temporally reversed versions, on a fixed onset schedule started by the scanner trigger, while the participant fixates and listens. (This is a so-called "language localizer". The provided stimuli are in French, but the wav files, and the timing schedule, can be modified).
 
 ## Binaries
 

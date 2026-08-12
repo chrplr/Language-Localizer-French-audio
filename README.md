@@ -69,6 +69,20 @@ The schedule or presentation is driven by the `sent_onset` column (in ms).
 If you want to use different stimuli, you just need to replace the wav files by yours in the `sound_files` folder, edit the `list.csv` file, and rebuild the program with `go build .`
 
 
+## Licence
+
 (c) Christophe Pallier 2026
 
-Licence: CC-BY-SA
+Two different licences apply:
+
+* **Code** (`main.go`, the build scripts, `list.csv`): [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+  See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+* **Audio stimuli** (the `.wav` files in [`sound_files/`](sound_files/)):
+  [Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Note that the WAV files are compiled into the executable with `//go:embed`,
+so a binary built from this repository carries the CC BY-SA 4.0 stimuli as
+well as the Apache-2.0 code. Embedding the unmodified audio is an
+aggregation and does not place the source code under CC BY-SA; the
+ShareAlike term applies if you modify the audio and redistribute it.

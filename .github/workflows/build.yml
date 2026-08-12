@@ -51,7 +51,7 @@ jobs:
           mkdir -p dist/Language-Localizer-French-audio
           go build -trimpath -ldflags="-s -w" \
             -o "dist/Language-Localizer-French-audio/Language-Localizer${{ matrix.ext }}" .
-          cp list.csv README.md dist/Language-Localizer-French-audio/
+          cp list.csv README.md LICENSE NOTICE dist/Language-Localizer-French-audio/
 
       - name: Package
         run: |

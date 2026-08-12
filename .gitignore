@@ -1,6 +1,9 @@
 # Executables produced by build.sh / build.bat / go build
 Language-Localizer
 Language-Localizer.exe
+# plain `go build .` names the binary after the module path
+Language-Localizer-French-audio
+Language-Localizer-French-audio.exe
 
 # Build/packaging output
 dist/

@@ -1,0 +1,38 @@
+Language-Localizer -- an auditory language localizer for fMRI
+Copyright 2026 Christophe Pallier <christophe@pallier.org>
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+--------------------------------------------------------------------------
+Stimulus material
+--------------------------------------------------------------------------
+
+The audio stimuli in sound_files/ (the spoken French sentences and their
+temporally reversed counterparts, *.wav) are NOT covered by the Apache
+License 2.0. They are:
+
+    Copyright 2026 Christophe Pallier <christophe@pallier.org>
+    Licensed under the Creative Commons Attribution-ShareAlike 4.0
+    International license (CC BY-SA 4.0):
+    https://creativecommons.org/licenses/by-sa/4.0/
+
+Note for redistributors: these WAV files are compiled into the executable
+via //go:embed, so any binary built from this repository contains the
+CC BY-SA 4.0 stimuli as well as the Apache-2.0 code. The two remain
+separately licensed -- embedding the unmodified audio alongside the
+program is an aggregation, and does not place the Go source code under
+CC BY-SA. If you modify the audio and redistribute it, the ShareAlike
+term applies to your modified audio.
+
+The experiment is a port of an Expyriment implementation by E. Lin and
+C. Pallier (2016).

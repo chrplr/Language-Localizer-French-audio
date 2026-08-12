@@ -2,7 +2,7 @@ module github.com/chrplr/Language-Localizer-French-audio
 
 go 1.26.2
 
-require github.com/chrplr/goxpyriment v0.12.1
+require github.com/chrplr/goxpyriment v0.13.2
 
 require (
 	github.com/Zyko0/go-sdl3 v0.1.1 // indirect
